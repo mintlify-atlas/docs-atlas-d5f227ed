@@ -1,7 +1,7 @@
 ---
 title: "Evidence Sanitizer: Local-First Pentest Credential Redaction"
 sidebarTitle: "Introduction"
-description: "Evidence Sanitizer is a local-first Python CLI that redacts credentials, tokens, and secrets from pentest evidence files using deterministic rules — no network, no config, no guesswork."
+description: "Local-first Python CLI that redacts credentials, tokens, and secrets from pentest evidence using fixed deterministic rules — no network, no config."
 ---
 
 Evidence Sanitizer is a local-first command-line tool for creating sanitized copies of authorized penetration-testing evidence. When testers and security engineers need to share raw HTTP traffic, API logs, or captured request/response pairs — in reports, tickets, Jira comments, or shared notes — those artifacts routinely contain live credentials, session tokens, and API keys. Evidence Sanitizer processes one text file at a time, replaces known sensitive values with deterministic redaction markers, and prints a safe report showing only which rule families fired and how many times. No raw values, no excerpts, no guesswork.

@@ -1,7 +1,7 @@
 ---
 title: "Golden Fixture Examples: Real Sanitization Scenarios"
 sidebarTitle: "Golden Fixtures"
-description: "Annotated before-and-after sanitization examples from the golden fixture test suite. Covers HTTP requests, API logs, JSON bodies, form bodies, and proxy authorization."
+description: "Annotated before-and-after examples from the golden fixture suite. Covers HTTP requests, API logs, JSON bodies, form bodies, and proxy authorization."
 ---
 
 The golden fixture suite lives in `tests/fixtures/golden/` and is the primary end-to-end test harness for Evidence Sanitizer. Each fixture is a pair of plain-text files — a `.input.txt` file containing raw, unsanitized evidence, and a matching `.expected.txt` file containing the exact sanitized output that `sanitize_text()` must produce. Every fixture uses only synthetic values and reserved domains (`example.test`, `api.example.test`, `mobile.example.test`, `callback.example.test`) so nothing real is embedded in the repository. Together they document realistic before-and-after behavior and serve as regression guards: any code change that shifts the output of a fixture causes the test to fail immediately.

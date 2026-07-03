@@ -1,7 +1,7 @@
 ---
-title: "Redaction Markers: Format and Semantics"
+title: "Redaction Markers: Format, Semantics, and Rule IDs"
 sidebarTitle: "Markers"
-description: "Evidence Sanitizer replaces secrets with stable, typed redaction markers. Each marker encodes the rule family, enabling reviewers to understand what was redacted without seeing the value."
+description: "Every removed secret is replaced with a typed marker that encodes the rule family, so reviewers understand what was redacted without seeing the raw value."
 ---
 
 When Evidence Sanitizer replaces a detected credential or secret, it writes a deterministic marker of the form `<REDACTED:rule.id>` in place of the raw value. The marker preserves just enough context for a reviewer to understand what class of secret was present — for example, `<REDACTED:authorization.bearer>` clearly signals a Bearer token was redacted from an Authorization header — without exposing the value itself. Markers are fixed strings assigned per rule family; the same rule always produces the same marker, regardless of how long or complex the original value was.

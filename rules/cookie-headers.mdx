@@ -1,7 +1,7 @@
 ---
-title: "Cookie Header Redaction and Classification Rules"
+title: "Cookie Header Redaction and Classification Reference"
 sidebarTitle: "Cookies"
-description: "Evidence Sanitizer redacts Cookie header values using per-cookie name classification: sensitive, telemetry, and unknown names are redacted; harmless preference cookies are preserved."
+description: "Evidence Sanitizer classifies each Cookie name and redacts sensitive, telemetry, and unknown values while preserving harmless preference cookies."
 ---
 
 Evidence Sanitizer scans evidence text for `Cookie` request headers and redacts individual cookie values based on per-name classification. Rather than redacting all cookies blindly, the engine parses the header value into name/value pairs and classifies each name — sensitive session and auth cookies, telemetry tracker cookies, and unknown cookies are all redacted, while a small set of harmless preference cookies (such as `theme`) are preserved. If the cookie header cannot be parsed safely, the entire header value is replaced with a single fallback marker.

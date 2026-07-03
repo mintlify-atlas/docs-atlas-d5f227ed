@@ -1,7 +1,7 @@
 ---
-title: "Form URL-Encoded Body Redaction Rules"
+title: "Form URL-Encoded Body Sanitization Rules Reference"
 sidebarTitle: "Form Bodies"
-description: "Evidence Sanitizer redacts sensitive field values in application/x-www-form-urlencoded request bodies, gated by a Content-Type header and blank separator line."
+description: "Evidence Sanitizer redacts form-urlencoded body field values gated by a Content-Type header and blank separator line using rule ID form.value."
 ---
 
 Evidence Sanitizer scans `application/x-www-form-urlencoded` request bodies for sensitive field values. Scanning is gated by an explicit `Content-Type` header line — the form scanner does not activate on any body text unless it first finds a matching `Content-Type: application/x-www-form-urlencoded` line followed by a blank separator line. This design prevents false positives on query string text, prose notes, or other evidence that happens to contain `key=value` patterns.

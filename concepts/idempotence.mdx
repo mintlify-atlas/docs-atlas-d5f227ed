@@ -1,7 +1,7 @@
 ---
 title: "Idempotent Sanitization: Safe to Run Multiple Times"
 sidebarTitle: "Idempotence"
-description: "Running Evidence Sanitizer on already-sanitized output produces byte-identical results. Markers are recognized per rule family and skipped during repeated processing."
+description: "Re-running sanitize on already-sanitized output produces byte-identical files. Per-family marker sets prevent double-redaction and keep counts accurate."
 ---
 
 Idempotence means that applying the same operation twice produces the same result as applying it once. For Evidence Sanitizer, this means you can run `sanitize` on a file that has already been sanitized and the output will be byte-for-byte identical to the input — no double-wrapping, no changed counts, no altered markers. This property holds regardless of which rule families were triggered in the original run.

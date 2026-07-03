@@ -1,7 +1,7 @@
 ---
-title: "Installing Evidence Sanitizer with uv"
+title: "Installing Evidence Sanitizer: Clone, Sync, and Run"
 sidebarTitle: "Installation"
-description: "Clone Evidence Sanitizer and install dependencies with uv. Covers Python version requirements, the uv workflow, and how to invoke the tool as both a script and a module."
+description: "Clone Evidence Sanitizer and run uv sync to install dependencies locally. Covers Python 3.12 requirements, uv workflow, and both invocation styles."
 ---
 
 Evidence Sanitizer is distributed as a cloneable repository rather than a published PyPI package. Installation means cloning the repo and running `uv sync` to materialize a local virtual environment with all dependencies. The entire workflow — dependency resolution, environment creation, and script invocation — is handled by [uv](https://docs.astral.sh/uv/), which keeps everything project-local and reproducible.

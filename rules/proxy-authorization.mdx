@@ -1,7 +1,7 @@
 ---
-title: "Proxy-Authorization Header Redaction Rules"
+title: "HTTP Proxy-Authorization Header Redaction Reference"
 sidebarTitle: "Proxy-Auth"
-description: "Evidence Sanitizer redacts Proxy-Authorization: Bearer, Basic, and generic scheme credentials using dedicated proxy-specific rule IDs separate from Authorization rules."
+description: "Evidence Sanitizer redacts Proxy-Authorization headers using dedicated proxy rule IDs for Bearer, Basic, and generic scheme credentials."
 ---
 
 Evidence Sanitizer treats `Proxy-Authorization` headers as a fully independent rule family from `Authorization`. The detection logic mirrors the Authorization rules in structure, but uses dedicated rule IDs and markers so that proxy credential findings are always clearly distinguished in reports. Matching is case-insensitive on the header name and operates on exact line-start matches in raw text — no HTTP message parsing is performed.

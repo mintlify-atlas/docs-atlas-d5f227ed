@@ -1,7 +1,7 @@
 ---
-title: "JSON Field Value Redaction Rules"
+title: "JSON Sensitive Field Value Redaction Rules Reference"
 sidebarTitle: "JSON Fields"
-description: "Evidence Sanitizer redacts string values of approved sensitive JSON field names found in evidence text, using conservative raw scanning without full JSON parsing."
+description: "Evidence Sanitizer redacts string values of sensitive JSON field names using conservative raw scanning without building a full JSON parse tree."
 ---
 
 Evidence Sanitizer scans evidence text for JSON-like `"key": "value"` pairs and redacts the string value when the key matches a known sensitive field name. The scanner is intentionally conservative — it uses raw string-level scanning rather than a full JSON parser, which means it handles valid JSON as found in typical evidence but does not validate, reserialize, or normalize JSON structure. Only direct string values are redacted; numbers, booleans, null, arrays, and objects are left unchanged.

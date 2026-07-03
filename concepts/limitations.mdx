@@ -1,7 +1,7 @@
 ---
 title: "Evidence Sanitizer Limitations and Unsupported Formats"
 sidebarTitle: "Limitations"
-description: "Evidence Sanitizer is best-effort within documented rules. Understand what formats, patterns, and edge cases are explicitly out of scope to review output correctly."
+description: "Understand which formats and patterns Evidence Sanitizer leaves out of scope to review sanitized output correctly before sharing it externally."
 ---
 
 Evidence Sanitizer is intentionally best-effort within its documented rules. It applies a fixed set of deterministic, line-oriented patterns to HTTP-style text evidence. Formats, encodings, and patterns that fall outside the approved rule set may retain raw secrets in the output. Understanding these limitations is essential to reviewing sanitized output correctly before sharing it.

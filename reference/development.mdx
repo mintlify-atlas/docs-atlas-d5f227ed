@@ -1,5 +1,5 @@
 ---
-title: "Contributing to and Developing Evidence Sanitizer"
+title: "Evidence Sanitizer Development and Contributing Guide"
 sidebarTitle: "Development"
 description: "Set up a local development environment, run tests and linting, and understand the project structure for contributing to Evidence Sanitizer."
 ---
@@ -180,7 +180,7 @@ jobs:
         run: uv run mypy src tests
 ```
 
-All five checks — `pytest`, `ruff check`, `ruff format --check`, and `mypy` — must pass for the CI job to succeed. The pipeline runs on `ubuntu-latest` with a 10-minute timeout and uses uv's built-in caching via `astral-sh/setup-uv@v5` to keep runs fast. The `git diff --check` step is not included in CI; it is a local pre-commit discipline.
+All four checks — `pytest`, `ruff check`, `ruff format --check`, and `mypy` — must pass for the CI job to succeed. The pipeline runs on `ubuntu-latest` with a 10-minute timeout and uses uv's built-in caching via `astral-sh/setup-uv@v5` to keep runs fast. The `git diff --check` step is not included in CI; it is a local pre-commit discipline.
 
 ---
 
