@@ -1,72 +1,80 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Evidence Sanitizer",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#d3fa63",
+    "light": "#8c9454",
+    "dark": "#2e1e3c"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "https://media.brand.dev/6f9619a7-93dc-47b4-983b-b41b42798fda.png",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://media.brand.dev/5a53e869-cde5-4b4c-a503-083950175d4c.svg",
+    "dark": "https://media.brand.dev/5a53e869-cde5-4b4c-a503-083950175d4c.svg"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/facunemi/evidence-sanitizer"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/facunemi/evidence-sanitizer"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Using the CLI",
+            "pages": [
+              "cli/sanitize-command",
+              "cli/dry-run",
+              "cli/exit-codes"
+            ]
+          },
+          {
+            "group": "Sanitization Rules",
+            "pages": [
+              "rules/overview",
+              "rules/authorization-headers",
+              "rules/proxy-authorization",
+              "rules/cookie-headers",
+              "rules/sensitive-headers",
+              "rules/query-parameters",
+              "rules/json-fields",
+              "rules/form-urlencoded"
+            ]
+          },
+          {
+            "group": "Concepts",
+            "pages": [
+              "concepts/safety-model",
+              "concepts/redaction-markers",
+              "concepts/idempotence",
+              "concepts/limitations"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/golden-fixtures",
+              "reference/development"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

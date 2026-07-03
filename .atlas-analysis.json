@@ -1,0 +1,85 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Evidence Sanitizer",
+  "projectDescription": "A local-first Python CLI that creates sanitized copies of authorized pentest evidence by replacing credentials, tokens, and secrets with deterministic redaction markers.",
+  "theme": "luma",
+  "primaryColor": "#d3fa63",
+  "lightColor": "#8c9454",
+  "darkColor": "#2e1e3c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Using the CLI",
+            "pages": [
+              "cli/sanitize-command",
+              "cli/dry-run",
+              "cli/exit-codes"
+            ]
+          },
+          {
+            "group": "Sanitization Rules",
+            "pages": [
+              "rules/overview",
+              "rules/authorization-headers",
+              "rules/proxy-authorization",
+              "rules/cookie-headers",
+              "rules/sensitive-headers",
+              "rules/query-parameters",
+              "rules/json-fields",
+              "rules/form-urlencoded"
+            ]
+          },
+          {
+            "group": "Concepts",
+            "pages": [
+              "concepts/safety-model",
+              "concepts/redaction-markers",
+              "concepts/idempotence",
+              "concepts/limitations"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/golden-fixtures",
+              "reference/development"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Local-first: no network access, telemetry, or cloud dependencies",
+    "Deterministic redaction markers for 12 rule families",
+    "Dry-run mode for previewing detections without writing output",
+    "Idempotent: re-running on already-sanitized evidence produces byte-identical output",
+    "Cookie name classification (sensitive, telemetry, harmless, unknown) with selective preservation",
+    "Exclusive output creation — never overwrites existing files",
+    "UTF-8 and UTF-8 with BOM support, LF/CRLF preservation",
+    "Maximum 10 MiB input size with NUL byte rejection",
+    "Safe reports: only fixed rule IDs and counts, never raw detected values"
+  ],
+  "publicApiSurface": [
+    "evidence-sanitizer sanitize INPUT --output OUTPUT [--dry-run]",
+    "sanitize_file(input_path, output_path, dry_run) -> SanitizationResult",
+    "sanitize_text(text) -> tuple[str, SanitizationReport]",
+    "find_authorization_credentials(text) -> tuple[Finding, ...]",
+    "find_cookie_values(text) -> tuple[Finding, ...]",
+    "apply_findings(text, findings) -> str",
+    "validate_paths(input_path, output_path) -> None",
+    "read_input_file(input_path) -> DecodedInput",
+    "Rule IDs: authorization.bearer, authorization.basic, authorization.other, proxy_authorization.bearer, proxy_authorization.basic, proxy_authorization.other, cookie.value, cookie.header, header.secret, query.secret, json.value, form.value"
+  ]
+}

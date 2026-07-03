@@ -1,0 +1,85 @@
+---
+title: "Sanitization Rules: All 12 Rule Families"
+sidebarTitle: "Overview"
+description: "Evidence Sanitizer applies 12 deterministic rule families to detect and redact credentials, tokens, cookies, and secrets from pentest evidence text files."
+---
+
+Evidence Sanitizer processes text files line-by-line and span-by-span, applying 12 deterministic rule families to detect and replace credentials, tokens, cookies, and secrets with fixed redaction markers. Every rule family targets a specific surface in HTTP-style evidence — Authorization headers, Proxy-Authorization headers, Cookie headers, named API/auth headers, URL query parameters, JSON string fields, and form-urlencoded body fields. Rules never expose matched values: reports contain only rule IDs and per-rule counts.
+
+## All 12 Rule Families
+
+| Rule ID | Marker | Targets |
+|---|---|---|
+| `authorization.bearer` | `<REDACTED:authorization.bearer>` | `Authorization: Bearer` credentials |
+| `authorization.basic` | `<REDACTED:authorization.basic>` | `Authorization: Basic` credentials |
+| `authorization.other` | `<REDACTED:authorization.credentials>` | Other syntactically valid `Authorization` schemes |
+| `proxy_authorization.bearer` | `<REDACTED:proxy_authorization.bearer>` | `Proxy-Authorization: Bearer` credentials |
+| `proxy_authorization.basic` | `<REDACTED:proxy_authorization.basic>` | `Proxy-Authorization: Basic` credentials |
+| `proxy_authorization.other` | `<REDACTED:proxy_authorization.credentials>` | Other syntactically valid `Proxy-Authorization` schemes |
+| `cookie.value` | `<REDACTED:cookie.value>` | Individual `Cookie` values in safely parsed headers |
+| `cookie.header` | `<REDACTED:cookie.header>` | Whole `Cookie` header fallback when safe parsing fails |
+| `header.secret` | `<REDACTED:header.secret>` | Selected sensitive API/auth header values |
+| `query.secret` | `<REDACTED:query.secret>` | Selected sensitive URL query parameter values |
+| `json.value` | `<REDACTED:json.value>` | String values of approved sensitive JSON field names |
+| `form.value` | `<REDACTED:form.value>` | Raw values of approved sensitive form-urlencoded field names |
+
+## Rule Evaluation Order
+
+Rules are evaluated in a fixed sequence inside `sanitize_text`. Later-stage rules respect the spans already claimed by earlier ones, preventing double-redaction and overlap conflicts.
+
+1. **Authorization** — `authorization.bearer`, `authorization.basic`, `authorization.other`
+2. **Proxy-Authorization** — `proxy_authorization.bearer`, `proxy_authorization.basic`, `proxy_authorization.other`
+3. **Cookie** — `cookie.value`, `cookie.header`
+4. **Sensitive Headers** — `header.secret`
+5. **Form** — `form.value` (gated by `Content-Type: application/x-www-form-urlencoded`)
+6. **Query** — `query.secret` (skips spans already covered by steps 1–5)
+7. **JSON** — `json.value` (skips spans already covered by steps 1–6)
+
+<Note>
+  Folded proxy-authorization header spans are tracked separately and used as protected regions for the form, query, and JSON scanners — even though folded headers do not produce findings themselves.
+</Note>
+
+## Reports: Rule IDs and Counts Only
+
+After sanitization, the CLI prints the output path and a report listing which rule IDs fired and how many times. Reports never include detected values, source excerpts, header names, cookie names, or parameter names.
+
+```text
+Sanitized: evidence.txt -> evidence.sanitized.txt
+Rules triggered:
+authorization.bearer: 1
+cookie.value: 3
+header.secret: 1
+query.secret: 3
+```
+
+When no rules trigger, the report reads:
+
+```text
+Rules triggered: none
+```
+
+## Individual Rule Family Pages
+
+<CardGroup cols={2}>
+  <Card title="Authorization Headers" icon="shield-halved" href="/rules/authorization-headers">
+    Bearer, Basic, and generic scheme redaction for `Authorization` headers — three rule IDs, three markers.
+  </Card>
+  <Card title="Proxy-Authorization" icon="network-wired" href="/rules/proxy-authorization">
+    Dedicated proxy-specific rule IDs mirroring the Authorization rule family for `Proxy-Authorization` headers.
+  </Card>
+  <Card title="Cookie Headers" icon="cookie" href="/rules/cookie-headers">
+    Per-name classification for `Cookie` header values — sensitive, telemetry, and unknown names are redacted; harmless preference cookies are preserved.
+  </Card>
+  <Card title="Sensitive Headers" icon="key" href="/rules/sensitive-headers">
+    A fixed list of API key and authentication header names redacted under rule ID `header.secret`.
+  </Card>
+  <Card title="Query Parameters" icon="magnifying-glass" href="/rules/query-parameters">
+    A fixed list of sensitive URL query parameter names redacted under rule ID `query.secret`.
+  </Card>
+  <Card title="JSON Fields" icon="brackets-curly" href="/rules/json-fields">
+    Conservative raw JSON-like scanning that redacts string values for approved sensitive field names under rule ID `json.value`.
+  </Card>
+  <Card title="Form Bodies" icon="file-lines" href="/rules/form-urlencoded">
+    `Content-Type`-gated form-urlencoded body scanning for approved sensitive field names under rule ID `form.value`.
+  </Card>
+</CardGroup>

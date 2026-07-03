@@ -1,0 +1,103 @@
+---
+title: "Proxy-Authorization Header Redaction Rules"
+sidebarTitle: "Proxy-Auth"
+description: "Evidence Sanitizer redacts Proxy-Authorization: Bearer, Basic, and generic scheme credentials using dedicated proxy-specific rule IDs separate from Authorization rules."
+---
+
+Evidence Sanitizer treats `Proxy-Authorization` headers as a fully independent rule family from `Authorization`. The detection logic mirrors the Authorization rules in structure, but uses dedicated rule IDs and markers so that proxy credential findings are always clearly distinguished in reports. Matching is case-insensitive on the header name and operates on exact line-start matches in raw text — no HTTP message parsing is performed.
+
+## Three Rule IDs
+
+### `proxy_authorization.bearer`
+
+Matches `Proxy-Authorization: Bearer <credential>` where the credential is a single non-whitespace token.
+
+- **Marker:** `<REDACTED:proxy_authorization.bearer>`
+- **Requirement:** exactly one whitespace-free credential token after the scheme
+
+```http
+Proxy-Authorization: Bearer synthetic-proxy-bearer-token
+```
+
+```http
+Proxy-Authorization: Bearer <REDACTED:proxy_authorization.bearer>
+```
+
+### `proxy_authorization.basic`
+
+Matches `Proxy-Authorization: Basic <credential>` where the credential is a single non-whitespace token.
+
+- **Marker:** `<REDACTED:proxy_authorization.basic>`
+- **Requirement:** exactly one whitespace-free credential token after the scheme
+- **No Base64 decode:** the encoded value is replaced as-is
+
+```http
+Proxy-Authorization: Basic synthetic-proxy-basic-token+/=
+```
+
+```http
+Proxy-Authorization: Basic <REDACTED:proxy_authorization.basic>
+```
+
+### `proxy_authorization.other`
+
+Matches any other syntactically valid `Proxy-Authorization` scheme and replaces the full credential section following the scheme name.
+
+- **Marker:** `<REDACTED:proxy_authorization.credentials>`
+- **Accepts credential sections with internal spaces** (e.g., `Digest` parameter lists)
+
+```http
+Proxy-Authorization: Digest username="synthetic-proxy-user", realm="api"
+```
+
+```http
+Proxy-Authorization: Digest <REDACTED:proxy_authorization.credentials>
+```
+
+## Exact Line-Start Matching
+
+The `Proxy-Authorization` header name must appear at the very start of a physical line. The header name match is case-insensitive. Optional horizontal whitespace is permitted between the header name and `:`, and between `:` and the scheme.
+
+<Note>
+  Folded proxy headers — where the next physical line starts with a space or tab — are **not** supported and are left unchanged. However, folded `Proxy-Authorization` spans are tracked as protected regions so that the form, query, and JSON scanners do not redact inside them.
+</Note>
+
+## Idempotence
+
+If the credential section is already one of the three approved proxy markers, no finding is produced. The approved proxy markers are:
+
+- `<REDACTED:proxy_authorization.bearer>`
+- `<REDACTED:proxy_authorization.basic>`
+- `<REDACTED:proxy_authorization.credentials>`
+
+## Complete Before/After Example
+
+```http
+Proxy-Authorization: Bearer synthetic-proxy-bearer-token
+Proxy-Authorization: Basic synthetic-proxy-basic-token+/=
+Proxy-Authorization: Digest username="synthetic-proxy-user", realm="api"
+```
+
+```http
+Proxy-Authorization: Bearer <REDACTED:proxy_authorization.bearer>
+Proxy-Authorization: Basic <REDACTED:proxy_authorization.basic>
+Proxy-Authorization: Digest <REDACTED:proxy_authorization.credentials>
+```
+
+## Out of Scope
+
+The following proxy-related headers are explicitly **not** matched by any rule:
+
+- `Proxy-Authenticate` (response challenge header)
+- `WWW-Authenticate`
+- `X-Proxy-Authorization`
+- `Forwarded`
+- `X-Forwarded-*` header family
+- `Via`
+- Any other proxy-related or forwarding header
+
+Only exact line-start `Proxy-Authorization` headers are within scope.
+
+<Warning>
+  Wrong-family markers are not treated as approved. If a line reads `Proxy-Authorization: Bearer <REDACTED:authorization.bearer>` (an Authorization marker in a Proxy-Authorization header), the credential section is still redacted and replaced with `<REDACTED:proxy_authorization.bearer>`. Only the proxy-family markers suppress proxy findings.
+</Warning>
